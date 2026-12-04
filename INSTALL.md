@@ -79,14 +79,14 @@ Copy the `.env.example` file to `.env` and set your environment variables accord
 Then run the following command to build and run the Docker container:
 
 ```bash
-docker build --build-arg "VITE_BUILD_TAG=$(git branch --show-current)" --tag wowbe .
+docker build --tag wowbe .
 docker run --publish 8000:8000 --env-file .env --detach wowbe
 ```
 
 > [!NOTE]
 > If you want to display your branch name in the sidebar when running locally, run the following commands:
 > ```bash
-> docker build --tag wowbe .
+> docker build --build-arg "VITE_BUILD_TAG=$(git branch --show-current)" --tag wowbe .
 > docker run --publish 8000:8000 --env-file .env --detach wowbe
 > ```
 
