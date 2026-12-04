@@ -182,7 +182,7 @@ const timezones = Intl.supportedValuesOf('timeZone');
 
         <FormItem>
             <Label for="timezone">{{ $t('form.details.timezone') }}</Label>
-            <Combobox v-model="form.timezone">
+            <Combobox v-model="form.timezone" reset-model-value-on-clear>
                 <ComboboxAnchor class="w-full">
                     <div
                         class="border-input bg-background ring-offset-background focus-within:ring-ring flex h-10 w-full items-center rounded-md border shadow-xs focus-within:ring-2 focus-within:ring-offset-2"
@@ -195,6 +195,9 @@ const timezones = Intl.supportedValuesOf('timeZone');
                         <ComboboxTrigger class="flex shrink-0 items-center justify-center px-3">
                             <ChevronDown class="text-muted-foreground size-4" />
                         </ComboboxTrigger>
+                        <ComboboxCancel class="flex shrink-0 items-center justify-center px-3">
+                            <X class="text-muted-foreground size-4" />
+                        </ComboboxCancel>
                     </div>
                 </ComboboxAnchor>
                 <ComboboxList class="mt-1 max-h-40 w-(--reka-combobox-trigger-width)" >
