@@ -11,6 +11,7 @@ import {
     ComboboxItem,
     ComboboxItemIndicator,
     ComboboxList,
+    ComboboxCancel
 } from '@/components/ui/combobox';
 import { FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -22,7 +23,7 @@ import { markdown } from '@/lib/utils';
 import { type Media, type Site } from '@/types';
 import { useForm } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
-import { Check, Search } from 'lucide-vue-next';
+import { Check, Search, X } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 const { toast } = useToast();
@@ -190,6 +191,9 @@ const timezones = Intl.supportedValuesOf('timeZone');
                         <span class="absolute inset-y-0 start-0 flex items-center justify-center px-3">
                             <Search class="text-muted-foreground size-4" />
                         </span>
+                        <ComboboxCancel class="absolute inset-y-0 end-0 flex items-center justify-center px-3">
+                            <X class="text-muted-foreground size-4" />
+                        </ComboboxCancel>
                     </div>
                 </ComboboxAnchor>
                 <ComboboxList>
