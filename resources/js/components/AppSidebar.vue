@@ -52,7 +52,7 @@ const buildTag = import.meta.env.VITE_BUILD_TAG;
             <NavUser />
         </SidebarFooter>
 
-        <div class="text-muted-foreground flex justify-center gap-4 divide-x-3 divide-dashed text-xs group-data-[collapsible=icon]:hidden">
+        <div class="text-muted-foreground flex justify-center gap-4 text-xs group-data-[collapsible=icon]:hidden">
             <div v-if="buildTag">{{ buildTag }}</div>
             <abbr v-if="buildCommit" :title="buildCommit" class="cursor-help">{{ buildCommit.slice(0, 7) }}</abbr>
             <a href="https://github.com/KMI-IRM/wowbe" target="_blank" class="flex hover:underline">
