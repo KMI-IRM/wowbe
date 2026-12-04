@@ -1,4 +1,4 @@
-name: docker
+name: Build Docker image
 
 on:
   push:
@@ -55,6 +55,9 @@ jobs:
           cache-to: type=gha,mode=max
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VITE_BUILD_COMMIT=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.revision'] }}
+            VITE_BUILD_TAG=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}
 
       - name: Generate artifact attestation
         uses: actions/attest@v4
