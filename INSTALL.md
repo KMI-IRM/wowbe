@@ -28,7 +28,23 @@ Documentation: <https://docs.github.com/en/developers/apps/building-oauth-apps/c
    - `https://your-domain.com/auth/github/callback`
 1. Click "Register application" and copy the Client ID and Client Secret.
 
-## Run locally
+## Deploy
+
+Copy the `.env.example` file to `.env` and set your environment variables accordingly.
+
+Then run the following command to start the Docker containers:
+
+```bash
+docker compose up --force-recreate --detach
+```
+
+This will pull the latest **released** image from [GitHub Packages](https://github.com/KMI-IRM/wowbe/pkgs/container/wowbe). The latest released image is automatically built by [GitHub Actions](https://github.com/KMI-IRM/wowbe/actions/workflows/docker.yml?query=event%3Arelease).
+
+If you want to use the latest **built** image, you can replace the `:latest` tag by `:master` in `docker-compose.yml` file. The latest built image is automatically built by [GitHub Actions](https://github.com/KMI-IRM/wowbe/actions/workflows/docker.yml?query=event%3Apush).
+
+If you want to build the image yourself, see "Development > Use Docker Compose" paragraph below.
+
+## Development
 
 ### Use PHP Built-in Server
 
@@ -80,10 +96,9 @@ docker run --publish 8000:8000 --env-file .env --detach wowbe
 > docker run --publish 8000:8000 --env-file .env --detach wowbe
 > ```
 
-
 ### Use Docker Compose
 
-Set your environment variables accordingly in the `.env.example` file.
+Copy the `.env.example` file to `.env` and set your environment variables accordingly.
 
 Then run the following command to start the Docker containers:
 
