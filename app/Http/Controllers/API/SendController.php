@@ -120,7 +120,7 @@ class SendController extends Controller
 
         $observation = $this->createObservation($validated, $site);
 
-        return response()->json(new ObservationResource($observation));
+        return response()->json(new ObservationResource($observation), 200, [], JSON_PRESERVE_ZERO_FRACTION);
     }
 
     /**
@@ -149,7 +149,7 @@ class SendController extends Controller
 
         $observation = $this->createObservation($validated, $site);
 
-        return response()->json(new ObservationResource($observation));
+        return response()->json(new ObservationResource($observation), 200, [], JSON_PRESERVE_ZERO_FRACTION);
     }
 
     /**
@@ -183,7 +183,7 @@ class SendController extends Controller
 
         $observation = $this->createObservation($validated, $site);
 
-        return response()->json(new ObservationResource($observation));
+        return response()->json(new ObservationResource($observation), 200, [], JSON_PRESERVE_ZERO_FRACTION);
     }
 
     /**
