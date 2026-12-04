@@ -60,7 +60,7 @@ const buildTag = import.meta.env.VITE_BUILD_TAG;
                 </Card>
             </div>
 
-            <div class="flex justify-center gap-4 text-xs text-neutral-600 group-data-[collapsible=icon]:hidden">
+            <div class="flex justify-center gap-4 text-xs text-neutral-400 group-data-[collapsible=icon]:hidden dark:text-neutral-600">
                 <div v-if="buildTag">{{ buildTag }}</div>
                 <abbr v-if="buildCommit" :title="buildCommit" class="cursor-help">{{ buildCommit.slice(0, 7) }}</abbr>
                 <a href="https://github.com/KMI-IRM/wowbe" target="_blank" class="flex hover:underline">
