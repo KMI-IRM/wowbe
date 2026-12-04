@@ -5,6 +5,8 @@
 FROM alpine:3.24 AS assets
 
 ARG VITE_APP_NAME
+ARG VITE_BUILD_COMMIT
+ARG VITE_BUILD_TAG
 
 # Install Node.js, PHP, and required extensions
 RUN apk add --update --no-cache nodejs npm php84 php84-dom php84-exif php84-fileinfo php84-iconv php84-mbstring php84-openssl php84-pdo php84-pdo_sqlite php84-phar php84-session php84-sodium php84-tokenizer php84-xml php84-xmlwriter
@@ -32,8 +34,10 @@ COPY . .
 # Finalize Composer autoload
 RUN composer dump-autoload --optimize && composer run-script post-autoload-dump
 
-# Write .env.docker file with VITE_APP_NAME coming from environment variable
+# Write .env.docker file with VITE_*
 RUN echo "VITE_APP_NAME=${VITE_APP_NAME}" > .env.docker
+RUN echo "VITE_BUILD_COMMIT=${VITE_BUILD_COMMIT}" >> .env.docker
+RUN echo "VITE_BUILD_TAG=${VITE_BUILD_TAG}" >> .env.docker
 
 # Build CSS & JavaScript assets
 RUN npm run build -- --mode docker

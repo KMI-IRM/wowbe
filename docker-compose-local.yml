@@ -4,6 +4,8 @@ services:
       context: .
       args:
         VITE_APP_NAME: ${VITE_APP_NAME}
+        VITE_BUILD_COMMIT: ${VITE_BUILD_COMMIT}
+        VITE_BUILD_TAG: ${VITE_BUILD_TAG}
     entrypoint: php artisan octane:frankenphp --workers=1 --max-requests=1
     env_file: .env
     environment:

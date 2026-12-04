@@ -23,13 +23,7 @@ const mainNavItems = computed<NavItem[]>(() => [
     },
 ]);
 
-const footerNavItems: NavItem[] = [
-    // {
-    //     title: 'Github Repo',
-    //     href: 'https://github.com/jbelien/wow-be',
-    //     icon: Folder,
-    // },
-];
+const footerNavItems: NavItem[] = [];
 </script>
 
 <template>
