@@ -40,6 +40,12 @@ Then run the following command to start the PHP built-in server:
 php artisan dev
 ```
 
+> [!NOTE]
+> If you want to display your branch name in the sidebar when running locally, run the following command:
+> ```bash
+> VITE_BUILD_TAG=$(git branch --show-current) php artisan dev
+> ```
+
 More documentation about the Dev Command is available here: <https://laravel.com/framework/docs/artisan#the-dev-command>
 
 ### Use [Laravel Octane](https://laravel.com/framework/docs/octane)
@@ -73,9 +79,17 @@ Copy the `.env.example` file to `.env` and set your environment variables accord
 Then run the following command to build and run the Docker container:
 
 ```bash
-docker build --tag wowbe .
+docker build --build-arg "VITE_BUILD_TAG=$(git branch --show-current)" --tag wowbe .
 docker run --publish 8000:8000 --env-file .env --detach wowbe
 ```
+
+> [!NOTE]
+> If you want to display your branch name in the sidebar when running locally, run the following commands:
+> ```bash
+> docker build --tag wowbe .
+> docker run --publish 8000:8000 --env-file .env --detach wowbe
+> ```
+
 
 ### Use Docker Compose
 
@@ -89,7 +103,7 @@ docker compose up --build --force-recreate --detach
 
 > [!TIP]
 > If you want to run it with a PostgreSQL database, you can use the `docker-compose-local.yml` file:
-> 
+>
 > ```bash
 > docker compose -f docker-compose-local.yml up --build --force-recreate --detach
 > ```
