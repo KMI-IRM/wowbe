@@ -48,16 +48,6 @@ php artisan dev
 
 More documentation about the Dev Command is available here: <https://laravel.com/framework/docs/artisan#the-dev-command>
 
-### Use [Laravel Octane](https://laravel.com/framework/docs/octane)
-
-Copy the `.env.example` file to `.env` and set your environment variables accordingly.
-
-Then run the following command to start the [Laravel Octane](https://laravel.com/framework/docs/octane) server:
-
-```bash
-php artisan octane:frankenphp
-```
-
 ### Use Docker
 
 #### Use pre-built Docker container
