@@ -5,12 +5,13 @@ services:
       context: .
       args:
         VITE_APP_NAME: ${VITE_APP_NAME}
+        VITE_BUILD_COMMIT: ${VITE_BUILD_COMMIT}
+        VITE_BUILD_TAG: ${VITE_BUILD_TAG}
     env_file: .env
     ports:
       - "8000:8000"
     volumes:
       - media_storage:/app/public/media
-
 
   queue-worker:
     restart: always
@@ -27,7 +28,6 @@ services:
     env_file: .env
     volumes:
       - media_storage:/app/public/media
-
 
 volumes:
   media_storage:
