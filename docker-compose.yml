@@ -1,6 +1,7 @@
 services:
   app:
     restart: always
+    image: ghcr.io/kmi-irm/wowbe:latest
     build:
       context: .
       args:
@@ -15,6 +16,7 @@ services:
 
   queue-worker:
     restart: always
+    image: ghcr.io/kmi-irm/wowbe:latest
     build:
       context: .
       args:
