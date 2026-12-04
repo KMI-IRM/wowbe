@@ -101,6 +101,12 @@ Then run the following command to start the Docker containers:
 docker compose up --build --force-recreate --detach
 ```
 
+> [!NOTE]
+> If you want to display your branch name in the sidebar when running locally, run the following command:
+> ```bash
+> VITE_BUILD_TAG=$(git branch --show-current) docker compose up --build --force-recreate --detach
+> ```
+
 > [!TIP]
 > If you want to run it with a PostgreSQL database, you can use the `docker-compose-local.yml` file:
 >
