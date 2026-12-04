@@ -48,7 +48,7 @@ class SiteController extends Controller
         $validated = $request->validate([
             ...self::VALIDATION_RULES,
             'password' => [new AuthKey],
-            'mac_address' => ['nullable', 'string', 'mac_address', 'unique:' . Site::class],
+            'mac_address' => ['nullable', 'string', 'mac_address', 'unique:'.Site::class],
         ]);
 
         $authKey = match (true) {
@@ -112,7 +112,7 @@ class SiteController extends Controller
         if ($request->has('picture_remove') === true) {
             $site->getMedia(self::PICTURES_COLLECTION)
                 ->whereIn('uuid', $request->array('picture_remove'))
-                ->each(fn($media) => $media->delete());
+                ->each(fn ($media) => $media->delete());
         }
 
         return to_route('site.edit', ['site' => $site->id]);
