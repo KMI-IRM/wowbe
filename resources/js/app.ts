@@ -12,6 +12,8 @@ import { initializeTheme } from './composables/useAppearance';
 declare module 'vite/client' {
     interface ImportMetaEnv {
         readonly VITE_APP_NAME: string;
+        readonly VITE_BUILD_COMMIT?: string;
+        readonly VITE_BUILD_TAG?: string;
         [key: string]: string | boolean | undefined;
     }
 
