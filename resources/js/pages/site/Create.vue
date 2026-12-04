@@ -7,10 +7,6 @@ import { Head } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import { computed } from 'vue';
 
-defineProps<{
-    defaultTimezone: string;
-}>();
-
 const breadcrumbs = computed<BreadcrumbItem[]>(() => [
     {
         title: trans('form.header.register.title'),
@@ -26,7 +22,7 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => [
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-6 p-4">
-            <Form :default-timezone="defaultTimezone" />
+            <Form />
         </div>
     </AppLayout>
 </template>

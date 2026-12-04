@@ -28,7 +28,6 @@ import { ref } from 'vue';
 const { toast } = useToast();
 
 const props = defineProps<{
-    defaultTimezone?: string;
     site?: Site;
     pictures?: Media[];
 }>();
@@ -38,7 +37,7 @@ const form = useForm({
     latitude: props.site?.latitude || '',
     altitude: props.site?.altitude || '',
     name: props.site?.name || '',
-    timezone: props.site?.timezone || props.defaultTimezone,
+    timezone: props.site?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
     website: props.site?.website || '',
     brand: props.site?.brand || '',
     software: props.site?.software || '',
