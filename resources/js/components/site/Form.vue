@@ -197,7 +197,7 @@ const timezones = Intl.supportedValuesOf('timeZone');
                         </ComboboxTrigger>
                     </div>
                 </ComboboxAnchor>
-                <ComboboxList class="mt-1 max-h-40 overflow-y-auto">
+                <ComboboxList class="mt-1 max-h-40 w-(--reka-combobox-trigger-width)" >
                     <ComboboxEmpty>{{ $t('form.details.timezone_select_notfound') }}</ComboboxEmpty>
                     <ComboboxGroup>
                         <ComboboxItem v-for="(timezone, index) in timezones" :key="index" :value="timezone">
