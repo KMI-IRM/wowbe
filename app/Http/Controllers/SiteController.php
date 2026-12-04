@@ -37,9 +37,7 @@ class SiteController extends Controller
      */
     public function create(): InertiaResponse
     {
-        return Inertia::render('site/Create', [
-            'defaultTimezone' => config('app.timezone'),
-        ]);
+        return Inertia::render('site/Create', []);
     }
 
     /**
@@ -146,7 +144,8 @@ class SiteController extends Controller
             'pincode' => [
                 Rule::excludeIf(! $request->string('tab')->is('pincode')),
                 Rule::requiredIf($request->string('tab')->is('pincode')),
-                'array', 'size:6',
+                'array',
+                'size:6',
             ],
             'password' => [
                 Rule::excludeIf(! $request->string('tab')->is('password')),

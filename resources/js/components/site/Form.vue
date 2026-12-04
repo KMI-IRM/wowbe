@@ -5,12 +5,14 @@ import { Button } from '@/components/ui/button';
 import {
     Combobox,
     ComboboxAnchor,
+    ComboboxCancel,
     ComboboxEmpty,
     ComboboxGroup,
     ComboboxInput,
     ComboboxItem,
     ComboboxItemIndicator,
     ComboboxList,
+    ComboboxTrigger,
 } from '@/components/ui/combobox';
 import { FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -22,13 +24,12 @@ import { markdown } from '@/lib/utils';
 import { type Media, type Site } from '@/types';
 import { useForm } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
-import { Check, Search } from 'lucide-vue-next';
+import { Check, ChevronDown, Search, X } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 const { toast } = useToast();
 
 const props = defineProps<{
-    defaultTimezone?: string;
     site?: Site;
     pictures?: Media[];
 }>();
@@ -38,7 +39,7 @@ const form = useForm({
     latitude: props.site?.latitude || '',
     altitude: props.site?.altitude || '',
     name: props.site?.name || '',
-    timezone: props.site?.timezone || props.defaultTimezone,
+    timezone: props.site?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
     website: props.site?.website || '',
     brand: props.site?.brand || '',
     software: props.site?.software || '',
@@ -181,19 +182,25 @@ const timezones = Intl.supportedValuesOf('timeZone');
 
         <FormItem>
             <Label for="timezone">{{ $t('form.details.timezone') }}</Label>
-            <Combobox v-model="form.timezone">
+            <Combobox v-model="form.timezone" reset-model-value-on-clear>
                 <ComboboxAnchor class="w-full">
-                    <div class="relative w-full items-center">
+                    <div
+                        class="border-input bg-background ring-offset-background focus-within:ring-ring flex h-10 w-full items-center rounded-md border shadow-xs focus-within:ring-2 focus-within:ring-offset-2"
+                    >
+                        <Search class="text-muted-foreground ml-3 size-4 shrink-0" />
                         <ComboboxInput
-                            class="bg-background ring-offset-background h-10 px-3 py-2 pl-9 text-base focus-visible:ring-2 focus-visible:ring-offset-2 md:text-sm"
+                            class="min-w-0 flex-1 border-0 bg-transparent px-3 py-2 text-base shadow-none focus-visible:ring-0 md:text-sm"
                             :placeholder="$t('form.details.timezone_select')"
                         />
-                        <span class="absolute inset-y-0 start-0 flex items-center justify-center px-3">
-                            <Search class="text-muted-foreground size-4" />
-                        </span>
+                        <ComboboxTrigger class="flex shrink-0 items-center justify-center px-3">
+                            <ChevronDown class="text-muted-foreground size-4" />
+                        </ComboboxTrigger>
+                        <ComboboxCancel class="flex shrink-0 items-center justify-center px-3">
+                            <X class="text-muted-foreground size-4" />
+                        </ComboboxCancel>
                     </div>
                 </ComboboxAnchor>
-                <ComboboxList>
+                <ComboboxList class="mt-1 max-h-40 w-(--reka-combobox-trigger-width)">
                     <ComboboxEmpty>{{ $t('form.details.timezone_select_notfound') }}</ComboboxEmpty>
                     <ComboboxGroup>
                         <ComboboxItem v-for="(timezone, index) in timezones" :key="index" :value="timezone">
