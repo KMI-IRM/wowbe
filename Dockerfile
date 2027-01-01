@@ -2,7 +2,7 @@
 # Build CSS & JavaScript assets #
 #################################
 
-FROM alpine:3.24 AS assets
+FROM alpine:3.25 AS assets
 
 ARG VITE_APP_NAME
 ARG VITE_BUILD_COMMIT
