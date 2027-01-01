@@ -13,17 +13,17 @@
     },
     "devDependencies": {
         "@eslint/js": "^9.39.5",
-        "@laravel/multiplex": "^0.4.5",
-        "@types/node": "^24.19.4",
+        "@laravel/multiplex": "^0.4.6",
+        "@types/node": "^24.19.5",
         "@vue/eslint-config-typescript": "^14.9.0",
         "eslint": "^9.39.2",
-        "eslint-config-prettier": "^10.1.9",
-        "eslint-plugin-vue": "^10.12.1",
-        "prettier": "^3.10.1",
+        "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-vue": "^10.14.0",
+        "prettier": "^3.10.3",
         "prettier-plugin-organize-imports": "^4.3.0",
         "prettier-plugin-tailwindcss": "^0.8.1",
-        "typescript-eslint": "^8.74.0",
-        "vue-tsc": "^3.3.14"
+        "typescript-eslint": "^8.79.0",
+        "vue-tsc": "^3.4.5"
     },
     "dependencies": {
         "@inertiajs/vue3": "^2.3.29",
